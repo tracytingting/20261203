@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>午夜病棟 Midnight Ward</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+</head>
+
+<body>
+
+  <aside>
+    <h1>午夜病棟</h1>
+    <div class="subtitle">MIDNIGHT WARD</div>
+    <p class="warning">⚠ 廢棄醫院・禁止進入</p>
+
+    <small>
+      ↑ ↓ ← →：人物移動<br>
+      WASD：人物移動<br>
+      Shift：加速跑步<br>
+      E：觸發考題<br>
+      F：開關手電筒<br><br>
+      滑鼠上下：調整俯視角度<br>
+      左鍵拖曳：360°旋轉<br>
+      滾輪：縮放<br>
+      R：跟隨玩家<br>
+      V：切換全景<br><br>
+      1：午夜護士<br>
+      2：狗屁<br>
+      3：小布
+    </small>
+  </aside>
+
+  <script type="module">
+    import * as THREE from
+      "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+    window.THREE = THREE;
+
+    async function start() {
+      for (const src of ["scene.js", "sketch.js"]) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.body.appendChild(script);
+        });
+      }
+    }
+
+    start().catch(error => {
+      console.error("程式載入失敗", error);
+    });
+  </script>
+
+</body>
+</html>

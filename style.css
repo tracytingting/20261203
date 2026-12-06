@@ -1,0 +1,318 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: #101923;
+  color: #d4e0db;
+  font-family: "Microsoft JhengHei",
+    system-ui, sans-serif;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* 左上角操作說明 */
+
+aside {
+  position: fixed;
+  z-index: 2;
+  top: 18px;
+  left: 20px;
+  pointer-events: none;
+  background: rgba(9,16,20,0.82);
+  padding: 18px 22px;
+  border-left: 3px solid #893b3b;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.35);
+}
+
+aside h1 {
+  font-size: 25px;
+  letter-spacing: 0.25em;
+  margin: 0 0 5px;
+  text-shadow: 2px 2px 5px #532626;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #778780;
+}
+
+.warning {
+  color: #c48686;
+  font-size: 12px;
+  letter-spacing: 2px;
+  padding: 8px 0;
+  border-bottom: 1px solid #384541;
+}
+
+small {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #a9b4ae;
+}
+
+/* 右上角進度 */
+
+#gameHUD {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  width: 260px;
+  z-index: 5;
+  padding: 20px;
+  background: rgba(9,16,20,0.88);
+  border-top: 2px solid #708d79;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.35);
+  pointer-events: none;
+}
+
+.hud-title {
+  color: #94a79c;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+#stageLights {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 20px;
+}
+
+.stage-light {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  background: #252e32;
+  border: 1px solid #46504d;
+  color: #76817d;
+  border-radius: 3px;
+}
+
+.stage-light.restored {
+  background: #5c8269;
+  color: white;
+  border-color: #a2d0ac;
+  box-shadow: 0 0 12px #85dc9e70;
+}
+
+/* 電力 */
+
+.power-title {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.power-track {
+  height: 10px;
+  background: #303a3d;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+#powerBar {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.mission {
+  margin-top: 18px;
+  color: #d8d3b5;
+  font-size: 13px;
+}
+
+/* 互動提示 */
+
+#interactionPrompt {
+  display: none;
+  position: fixed;
+  z-index: 6;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(8,15,18,0.92);
+  color: white;
+  padding: 14px 28px;
+  border: 1px solid #90ab98;
+  border-radius: 5px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+/* 考題 */
+
+#quizPanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.55);
+}
+
+.quiz-card {
+  width: min(520px,94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(
+    145deg,#1c262a,#10171b
+  );
+  border: 1px solid #687771;
+  border-top: 3px solid #a64b50;
+  padding: 28px;
+  box-shadow: 0 0 60px #000a;
+}
+
+.quiz-chapter {
+  color: #b77b7e;
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.quiz-card h2 {
+  color: #e2e1d6;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.quiz-speaker {
+  color: #b0bdb2;
+  font-size: 14px;
+  border-bottom: 1px solid #46534d;
+  padding-bottom: 15px;
+}
+
+.quiz-question {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #f0eee7;
+}
+
+#quizOptions {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option {
+  text-align: left;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #485957;
+  border-radius: 3px;
+  background: #283437;
+  color: #e8e9e2;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.quiz-option:hover {
+  background: #46554f;
+  border-color: #9ab4a4;
+  transform: translateX(3px);
+}
+
+#closeQuiz {
+  display: block;
+  margin: 20px auto 0;
+  padding: 9px 20px;
+  background: transparent;
+  border: 1px solid #64736e;
+  color: #b7c2bb;
+  cursor: pointer;
+}
+
+/* 答題效果 */
+
+#gameNotice {
+  display: none;
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  top: 13%;
+  transform: translateX(-50%);
+  padding: 18px 30px;
+  width: max-content;
+  max-width: 80vw;
+  text-align: center;
+  background: rgba(10,20,23,0.92);
+  border-bottom: 2px solid #b5c9a9;
+  color: #e3e6d9;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+#horrorOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 通關畫面 */
+
+#endingPanel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.4);
+}
+
+.ending-card {
+  padding: 45px;
+  background: rgba(10,18,20,0.85);
+  border-top: 2px solid #c3b17d;
+  max-width: 90vw;
+}
+
+.ending-en {
+  font-size: 30px;
+  letter-spacing: 8px;
+  color: #e0cb97;
+}
+
+.ending-card h1 {
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 4px;
+}
+
+.ending-card p {
+  line-height: 1.8;
+  color: #c5d0c7;
+}
+
+#restartGame {
+  padding: 13px 32px;
+  margin-top: 20px;
+  background: #354d43;
+  border: 1px solid #91a99a;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#restartGame:hover {
+  background: #587566;
+}
